@@ -135,7 +135,7 @@ function render() {
     const sem = new Map(); for (const L of DATA.lives) { const k = semK(jour(L.date)); if (k < kNow) (sem.get(k) || sem.set(k, []).get(k)).push(L); }
     const g = [...sem.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([k, Ls]) => { const w = cumul(Ls).filter(r => !horsC(r))[0]; return w ? `<div class="ligne"><div class="n">${lotDe(k).emo}</div><div class="who">${bulle(w)}<div><div class="nm">${esc(clean(w.p))}</div>${tt(w)}<div class="st">${lotDe(k).nom} du ${new Date(k + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}${(() => { const T = (DATA.tirages || {})[k] || {}; const l = [T.t1, T.t2, T.t3].map((x, i) => x ? `🔫 Tirage n°${i + 1} : ${esc(clean(x.p))}${x.h ? ' (@' + esc(x.h) + ')' : ''}` : '').filter(Boolean); return l.length ? '<br>' + l.join('<br>') : ''; })()}</div></div></div><div class="pt">${fmt(w.pts)}<small>points</small></div></div>` : ''; }).join('');
     $('gagnants').innerHTML = g ? `<h2>🏆 LES GAGNANTS DE LA SEMAINE</h2><div class="liste">${g}</div>` : ''; }
-  else if (v === 'live') { rows = last.rows.map(([p, pts, ko, vic, c, h]) => ({ p, h, pts, ko, v: vic, c }));
+  else if (v === 'live') { rows = last.rows.map(([p, pts, ko, vic, c, h]) => ({ p, h, pts, ko, v: vic, c })).filter(r => !horsC(r));
     $('info').textContent = `Live du ${last.date} · ${last.debut} → ${last.fin}`;
     $('chips').innerHTML = chips([[last.joueurs, 'joueurs'], [last.manches, 'manches'], [fmt(last.coeurs), 'cœurs ❤️'], [last.partages, 'partages']]); }
   else { rows = cumul(DATA.lives); const nb = DATA.lives.length;
